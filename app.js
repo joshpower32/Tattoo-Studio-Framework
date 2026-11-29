@@ -6,9 +6,9 @@
 const CONFIG = {
   studioQuery: "tattoo studio interior dark",
   web3formsKey: "YOUR_WEB3FORMS_ACCESS_KEY",
-  ownerEmail: "hello@vantatattoo.ca",
+  ownerEmail: "hello@vantatattoo.example",
   businessName: "VANTA Tattoo Studio",
-  phone: "(905) 555-8268",
+  phone: "(905) 555-0168",
 };
 
 /* ---------- Styles we do ---------- */
@@ -217,6 +217,11 @@ async function submitConsult(formData) {
   if (formData.get("botcheck")) return; // honeypot
 
   if (!CONFIG.web3formsKey || CONFIG.web3formsKey === KEY_PLACEHOLDER) {
+    // Demo sites use .example addresses: confirm on screen instead of opening an email app
+    if (/\.example$/.test(CONFIG.ownerEmail)) {
+      toast("Demo only: nothing was sent. On a live site, this goes to the business.");
+      return;
+    }
     const subject = encodeURIComponent(`Consult request — ${formData.get("name") || ""} · ${formData.get("style") || ""}`);
     const body = encodeURIComponent([...formData.entries()].filter(([k]) => k !== "botcheck").map(([k, v]) => `${k}: ${v}`).join("\n"));
     window.location.href = `mailto:${CONFIG.ownerEmail}?subject=${subject}&body=${body}`;
