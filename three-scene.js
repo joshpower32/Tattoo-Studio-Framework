@@ -24,7 +24,7 @@ if (canvas && !reduced) {
 }
 
 async function init() {
-  const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
+  const THREE = await import("./vendor/three.module.js");
 
   const hero = canvas.parentElement;
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "low-power" });
@@ -92,7 +92,7 @@ async function init() {
   const wrapY = (y) => ((y + BOX.y / 2) % BOX.y + BOX.y) % BOX.y - BOX.y / 2;
   function frame(t) {
     requestAnimationFrame(frame);
-    if (!heroVisible || document.hidden) return;
+    if (!heroVisible || document.hidden || (window.PSMotion && window.PSMotion.paused())) return;
     const time = t * 0.001;
     for (let i = 0; i < COUNT; i++) {
       const bx = seeds[i * 5], by = seeds[i * 5 + 1], bz = seeds[i * 5 + 2];

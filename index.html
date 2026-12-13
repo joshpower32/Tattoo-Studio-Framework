@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,9 +7,7 @@
     <meta name="description" content="Private custom tattoo studio on James Street North. Blackwork, fine line, colour realism, and traditional — free consults, custom-only work. 18+.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://images.pexels.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fonts.css">
     <link rel="stylesheet" href="styles.css">
     <script type="application/ld+json">
     {
@@ -22,8 +20,10 @@
       "address": { "@type": "PostalAddress", "streetAddress": "126 James St N", "addressLocality": "Hamilton", "addressRegion": "ON", "postalCode": "L8R 2K7", "addressCountry": "CA" }
     }
     </script>
+    <link rel="stylesheet" href="consent.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <!-- ===== Header / Nav ===== -->
     <header class="site-header" id="top">
         <div class="wrap nav">
@@ -43,10 +43,13 @@
         </div>
     </header>
 
+    <main id="main" tabindex="-1">
+
     <!-- ===== Hero (three.js ink-dust drift behind) ===== -->
     <section class="hero" id="hero">
         <canvas id="heroCanvas" aria-hidden="true"></canvas>
         <div class="hero-fade" aria-hidden="true"></div>
+        <button type="button" class="ps-motion-btn ps-motion-hero" data-motion-toggle><span data-motion-icon aria-hidden="true">&#10074;&#10074;</span><span data-motion-label>Pause motion</span></button>
         <div class="wrap hero-inner">
             <p class="eyebrow" data-fx>James Street North · Hamilton · 18+</p>
             <h1 class="display" data-fx data-fx-delay="80">Done Once.<br><span class="crimson">Done Right.</span></h1>
@@ -166,7 +169,7 @@
                 <h2 class="display-sm">Tell Us What You're Thinking</h2>
                 <p class="section-sub">Consults are free. We reply within 48 hours with available times.</p>
             </div>
-            <form id="consultForm" class="consult-form" data-fx>
+            <form id="consultForm" class="consult-form" data-fx data-consent-purpose="plan my tattoo consultation and contact me about it" data-consent-marketing>
                 <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <div class="form-row">
                     <div class="form-group">
@@ -266,14 +269,12 @@
                 </div>
             </div>
             <div class="map-embed" data-fx>
-                <div class="map-fallback" aria-hidden="true">
-                    <p><strong>VANTA Tattoo Studio</strong><br>126 James St N, Hamilton, ON</p>
-                    <a class="btn btn-ghost" href="https://www.google.com/maps?q=126+James+St+N,+Hamilton,+ON" target="_blank" rel="noopener">Open in Google Maps</a>
-                </div>
-                <iframe src="https://www.google.com/maps?q=126+James+St+N,+Hamilton,+ON&output=embed" title="Map to VANTA Tattoo Studio, 126 James St N, Hamilton" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                <div class="ps-map"><div class="cc-embed" data-consent="functional" data-embed-src="https://www.google.com/maps?q=126+James+St+N,+Hamilton,+ON&output=embed" data-embed-name="the map" data-embed-title="Map to VANTA Tattoo Studio, 126 James St N, Hamilton" data-fallback-href="https://www.google.com/maps/search/?api=1&amp;query=126+James+St+N,+Hamilton,+ON" data-fallback-text="Open in Google Maps"></div></div>
             </div>
         </div>
     </section>
+
+    </main>
 
     <!-- ===== Footer ===== -->
     <footer class="footer">
@@ -287,10 +288,12 @@
                 </p>
             </div>
         </div>
+    
+        <nav class="ps-legal" aria-label="Legal"><div class="wrap"><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="booking-policy.html">Booking & deposits</a></li><li><a href="accessibility.html">Accessibility</a></li><li><button type="button" data-cc-open>Cookie settings</button></li></ul></div></nav>
     </footer>
 
     <!-- ===== Lightbox ===== -->
-    <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer" data-ps-dialog>
         <button class="lightbox-close" id="lightboxClose" aria-label="Close photo">✕</button>
         <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" aria-label="Previous photo">❮</button>
         <img id="lightboxImg" alt="">
@@ -304,5 +307,10 @@
     <script src="app.js"></script>
     <script src="fx.js"></script>
     <script type="module" src="three-scene.js"></script>
+    <script src="consent-config.js"></script>
+    <script src="consent.js"></script>
+    <script src="form-consent.js"></script>
+    <script src="motion-toggle.js"></script>
+    <script src="dialog-a11y.js"></script>
 </body>
 </html>

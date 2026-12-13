@@ -1,0 +1,3 @@
+/* Self-hosted fonts (from @fontsource, SIL Open Font License) — no Google requests */
+@font-face { font-family: "Cinzel"; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/cinzel-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cinzel"; font-style: normal; font-weight: 800; font-display: swap; src: url("assets/fonts/cinzel-latin-800-normal.woff2") format("woff2"); }

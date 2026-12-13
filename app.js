@@ -248,6 +248,7 @@ async function submitConsult(formData) {
   btn.textContent = "Sending…";
 
   try {
+    if (window.PSFormConsent) PSFormConsent.stamp(fd); // timestamped privacy/marketing consent
     const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { Accept: "application/json" }, body: fd });
     const data = await res.json();
     if (res.ok && data.success) {

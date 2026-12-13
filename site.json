@@ -1,0 +1,96 @@
+{
+  "_about": "Settings for the PowerStudio compliance kit. After editing: python3 <path>/_compliance-kit/build.py .",
+  "demo": false,
+  "last_updated": "December 13, 2026",
+  "home": "index.html",
+  "business": {
+    "name": "VANTA Tattoo Studio",
+    "address": [
+      "126 James St N",
+      "Hamilton, ON"
+    ],
+    "city": "Hamilton",
+    "province": "Ontario",
+    "phone": "(905) 555-0168",
+    "email": "hello@vantatattoo.example"
+  },
+  "hosting": {
+    "name": "Netlify",
+    "policy": "https://www.netlify.com/privacy/"
+  },
+  "third_parties": [
+    {
+      "name": "Netlify",
+      "purpose": "Hosts this website and receives standard technical data (such as IP address) to deliver it securely.",
+      "policy": "https://www.netlify.com/privacy/"
+    },
+    {
+      "name": "Web3Forms",
+      "purpose": "Delivers messages from our website forms to our email inbox.",
+      "policy": "https://web3forms.com/dpa"
+    },
+    {
+      "name": "Pexels",
+      "purpose": "Serves some of the photos on this website from its image servers.",
+      "policy": "https://www.pexels.com/privacy-policy/"
+    },
+    {
+      "name": "Google Maps",
+      "purpose": "Shows our location on an embedded map, only if you allow functional content.",
+      "policy": "https://policies.google.com/privacy"
+    }
+  ],
+  "forms": [
+    {
+      "name": "Consultation request form",
+      "fields": "your name, phone, email, preferred artist, style, placement, size, budget and your idea (and reference images if you add links)",
+      "marketing": true
+    }
+  ],
+  "embeds": [
+    {
+      "provider": "Google Maps",
+      "purpose": "Shows an interactive map of our location.",
+      "policy": "https://policies.google.com/technologies/cookies"
+    }
+  ],
+  "booking": {
+    "enabled": true,
+    "title": "Booking & Deposit Policy",
+    "short": "Booking & deposits",
+    "notice_hours": 48,
+    "late_minutes": 15,
+    "no_show": "Missing a session without 48 hours' notice, or two reschedules in a row, means your deposit is kept and a new deposit is needed to rebook.",
+    "payment_note": "A $100 deposit books your session and comes off the final price. Deposits aren't refundable, but they move with you if you reschedule with at least 48 hours' notice. The studio minimum is $120.",
+    "satisfaction": "Touch-ups within 3 months of your session are free when you've followed the aftercare instructions.",
+    "kids": "You must be 18 or older, with valid government photo ID, to be tattooed. We don't tattoo minors, even with a parent's consent."
+  },
+  "refunds": {
+    "enabled": false
+  },
+  "motion_toggle": true,
+  "theme": {
+    "bg": "#0c0a0a",
+    "surface": "#141011",
+    "ink": "#f0e9e2",
+    "muted": "#a39a92",
+    "line": "#2c2425",
+    "brand": "#cf3f4a",
+    "on_brand": "#ffffff",
+    "link": "#d5565f",
+    "focus": "#cf3f4a",
+    "font_head": "\"Cinzel\", Georgia, \"Times New Roman\", serif",
+    "font_body": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "form_accent": "#cf3f4a",
+    "form_error": "#ffa799",
+    "fonts_css": "fonts.css"
+  },
+  "upgrade": {
+    "forms": {
+      "consultForm": {
+        "purpose": "plan my tattoo consultation and contact me about it",
+        "marketing": true
+      }
+    }
+  }
+}
